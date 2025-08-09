@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background-color: #f0f8ff;
+      text-align: center;
+    }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 90%;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+
+    th {
+      background-color: #d0e7f9;
+    }
+
+    .btn {
+      margin: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>✅ Teacher Login Successful</h2>
+  <h3>Student Attendance</h3>
+
+  <table id="attendanceTable">
+    <tr>
+      <th>Roll No.</th>
+      <th>Name</th>
+      <th>Status</th>
+    </tr>
+    <tr><td>1</td><td>Rehan</td><td>
+      <select>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+    </td></tr>
+    <tr><td>2</td><td>Jenith</td><td>
+      <select>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+    </td></tr>
+    <tr><td>3</td><td>Vihaan</td><td>
+      <select>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+    </td></tr>
+  </table>
+
+  <h3>Daily Work and Assignments</h3>
+  <table id="assignmentTable">
+    <tr>
+      <th>Subject</th>
+      <th>Work Done</th>
+      <th>Assignment</th>
+      <th>Attachments</th>
+	  <th>Submission Date</th>
+    </tr>
+    <tr>
+      <td>English</td>
+      <td><input></td>
+      <td><input></td>
+	  <td><input type="file"></td>
+      <td><input type="date"></td>
+    </tr>
+    <tr>
+      <td>Math</td>
+      <td><input></td>
+      <td><input></td>
+	  <td><input type="file"></td>
+      <td><input type="date"></td>
+    </tr>
+    <tr>
+      <td>Science</td>
+      <td><input></td>
+      <td><input></td>
+	  <td><input type="file"></td>
+      <td><input type="date"></td>
+    </tr>
+  </table>
+
+  <h3>General Updates</h3>
+  <table>
+    <tr>
+      <th>Notice</th>
+      <th>Announcement</th>
+      <th>Defaulters</th>
+      <th>Remarks</th>
+    </tr>
+    <tr>
+      <td><input id="notice"></td>
+      <td><input id="announcement"></td>
+      <td><input id="defaulters"></td>
+      <td><input id="remarks"></td>
+    </tr>
+  </table>
+
+  <button class="btn" onclick="saveData()">Submit</button>
+  <a href="index2.html"><button class="btn">View Student Page</button></a>
+
+  <script>
+    function saveData() {
+      const attendance = [];
+      document.querySelectorAll("#attendanceTable tr").forEach((row, index) => {
+        if (index === 0) return;
+        const name = row.cells[1].innerText;
+        const status = row.cells[2].querySelector("select").value;
+        attendance.push({ name, status });
+      });
+
+      const assignments = [];
+      document.querySelectorAll("#assignmentTable tr").forEach((row, index) => {
+        if (index === 0) return;
+        const subject = row.cells[0].innerText;
+        const work = row.cells[1].querySelector("input").value;
+        const assignment = row.cells[2].querySelector("input").value;
+        const date = row.cells[3].querySelector("input").value;
+        assignments.push({ subject, work, assignment, date });
+      });
+
+      const updates = {
+        notice: document.getElementById("notice").value,
+        announcement: document.getElementById("announcement").value,
+        defaulters: document.getElementById("defaulters").value,
+        remarks: document.getElementById("remarks").value
+      };
+
+      localStorage.setItem("attendance", JSON.stringify(attendance));
+      localStorage.setItem("assignments", JSON.stringify(assignments));
+      localStorage.setItem("updates", JSON.stringify(updates));
+
+      alert("Data saved! Go to Student Page to view.");
+    }
+  </script>
+
+</body>
+</html>

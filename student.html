@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Page</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background-color: #fffaf0;
+      text-align: center;
+    }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 90%;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+
+    th {
+      background-color: #ffebcd;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📘 Student Dashboard</h2>
+
+  <h3>Attendance</h3>
+  <table id="attendanceTable">
+    <tr>
+      <th>Name</th>
+      <th>Status</th>
+    </tr>
+  </table>
+
+  <h3>Assignments</h3>
+  <table id="assignmentTable">
+    <tr>
+      <th>Subject</th>
+      <th>Work Done</th>
+      <th>Assignment</th>
+      <th>Submission Date</th>
+    </tr>
+  </table>
+
+  <h3>General Updates</h3>
+  <table id="updateTable">
+    <tr>
+      <th>Notice</th>
+      <th>Announcement</th>
+      <th>Defaulters</th>
+      <th>Remarks</th>
+    </tr>
+  </table>
+
+  <script>
+    const attendance = JSON.parse(localStorage.getItem("attendance") || "[]");
+    const assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+    const updates = JSON.parse(localStorage.getItem("updates") || "{}");
+
+    const attTable = document.getElementById("attendanceTable");
+    attendance.forEach(a => {
+      const row = attTable.insertRow();
+      row.insertCell(0).innerText = a.name;
+      row.insertCell(1).innerText = a.status;
+    });
+
+    const assignTable = document.getElementById("assignmentTable");
+    assignments.forEach(a => {
+      const row = assignTable.insertRow();
+      row.insertCell(0).innerText = a.subject;
+      row.insertCell(1).innerText = a.work;
+      row.insertCell(2).innerText = a.assignment;
+      row.insertCell(3).innerText = a.date;
+    });
+
+    const updateTable = document.getElementById("updateTable");
+    const row = updateTable.insertRow();
+    row.insertCell(0).innerText = updates.notice || "";
+    row.insertCell(1).innerText = updates.announcement || "";
+    row.insertCell(2).innerText = updates.defaulters || "";
+    row.insertCell(3).innerText = updates.remarks || "";
+  </script>
+
+</body>
+</html>
